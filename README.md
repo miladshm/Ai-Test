@@ -34,7 +34,7 @@ A Laravel application that leverages artificial intelligence to generate compell
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/miladshm/Ai-Test
    cd ai-product-description-generator
    ```
 
