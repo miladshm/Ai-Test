@@ -11,7 +11,7 @@ class ProductDescriptionService
 {
     public function generateDescription(array $productData, string $language = 'en'): string
     {
-//        try {
+        try {
             $prompt = $this->buildPrompt($productData, $language);
             $agent = DescriptionGenerator::make();
             $client = OpenAI::factory()
@@ -27,10 +27,10 @@ class ProductDescriptionService
             ]);
 
             return $response->choices[0]->message->content ?? $this->generateFallbackDescription($productData, $language);
-//        } catch (Exception $e) {
-//            Log::error('AI Description Generation Error: ' . $e->getMessage());
-//            return $this->generateFallbackDescription($productData, $language);
-//        }
+        } catch (Exception $e) {
+            Log::error('AI Description Generation Error: ' . $e->getMessage());
+            return $this->generateFallbackDescription($productData, $language);
+        }
     }
 
     private function buildPrompt(array $productData, string $language = 'en'): string
